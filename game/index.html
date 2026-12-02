@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CINDER LOOP — an original top-down desert circuit racer: six cars, three laps, nitro pads, drifting, and a hairpin that punishes late braking.">
+<title>CINDER LOOP — Desert Circuit Racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="color:#ffe9c9">CINDER LOOP needs JavaScript to play.</p></noscript>
+<main class="stage">
+  <canvas id="game" width="1280" height="800" aria-label="CINDER LOOP racing game"></canvas>
+  <p class="hint">Arrows / WASD to drive &middot; Space to drift &middot; P to pause &middot; R to restart &middot; M to mute</p>
+  <div class="touch" aria-hidden="true">
+    <button data-key="left" type="button">&#9664;</button>
+    <button data-key="up" type="button">&#9650;</button>
+    <button data-key="down" type="button">&#9660;</button>
+    <button data-key="right" type="button">&#9654;</button>
+    <button data-key="drift" type="button">DRIFT</button>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

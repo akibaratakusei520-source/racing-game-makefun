@@ -1,0 +1,33 @@
+/* CINDER LOOP — page frame around the canvas. The game itself draws
+   everything inside the canvas; this only centres it on a dark page. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #141210; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.stage { text-align: center; padding: 12px; }
+canvas {
+  display: block;
+  width: min(1280px, 96vw);
+  height: auto;
+  background: #bd8342;
+  border: 2px solid #2a2620;
+  border-radius: 6px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+.hint { color: #b8ad9c; font-size: 14px; margin: 10px 0 0; }
+.touch { display: none; margin-top: 10px; gap: 8px; justify-content: center; }
+.touch button {
+  width: 56px; height: 48px;
+  font-size: 18px;
+  color: #ffe9c9; background: #2a2620;
+  border: 1px solid #55483a; border-radius: 8px;
+}
+@media (pointer: coarse) {
+  .touch { display: flex; }
+  .hint { display: none; }
+}
