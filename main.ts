@@ -8,6 +8,7 @@
 // Local check:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -96,6 +97,18 @@ function listRefusals(dir: string): string[] {
     const size = statSync(join(shotsDir, name)).size;
     if (size > Math.min(262144, DOSSIER_MAX_BYTES)) {
       found.push(`screenshots/${name} is ${size} bytes (max 262144)`);
+    }
+    // A screenshot is a whole PNG or JPEG: check the magic bytes.
+    const fd = openSync(join(shotsDir, name), 'r');
+    const head = Buffer.alloc(8);
+    try {
+      readSync(fd, head, 0, 8, 0);
+    } finally {
+      closeSync(fd);
+    }
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    if (!head.equals(png) && !(head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff)) {
+      found.push(`screenshots/${name} is neither a PNG nor a JPEG`);
     }
   }
   return found;
